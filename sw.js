@@ -1,7 +1,7 @@
 /* WEALTH PWA service worker — เปลือก cache-first · ข้อมูล (app.enc/app.json) network-first + cache fallback */
 var VER = '40bea4264f7c';
 var SHELL = 'wealth-shell-' + VER, DATA = 'wealth-data';
-var SHELL_FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png',
+var SHELL_FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'request.html',
                    'desktop/', 'desktop/index.html', 'desktop/desktop.webmanifest'];
 
 self.addEventListener('install', function(e){
