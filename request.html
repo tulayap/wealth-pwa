@@ -1,0 +1,188 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ฝากงาน Claude</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ฝากงาน">
+<meta name="theme-color" content="#faf9f5">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+* { box-sizing:border-box; margin:0; -webkit-tap-highlight-color:transparent }
+html,body { background:#faf9f5 }
+body { font-family:-apple-system,'Sukhumvit Set','Noto Sans Thai',sans-serif; color:#171613;
+  max-width:480px; margin:0 auto; min-height:100dvh;
+  padding:max(24px, env(safe-area-inset-top)) 22px max(28px, env(safe-area-inset-bottom)) }
+.brand { font-size:12px; font-weight:600; letter-spacing:.16em; margin-top:14px; color:#7d7b75 }
+h1 { font-size:24px; font-weight:700; margin-top:6px }
+.mut { color:#9a9891; font-size:13px; margin-top:6px; line-height:1.5 }
+.sec { margin-top:22px }
+.lbl { display:block; font-size:13px; color:#7d7b75; margin-bottom:8px }
+.chips { display:flex; flex-wrap:wrap; gap:8px }
+.chip { font:inherit; font-size:14px; padding:8px 14px; border-radius:999px; border:1px solid #d9d7d0;
+  background:#fff; color:#171613 }
+.chip.on { background:#171613; border-color:#171613; color:#fff }
+textarea, input { width:100%; font:inherit; font-size:16px; padding:12px 14px; border:1px solid #d9d7d0;
+  border-radius:12px; background:#fff; color:#171613 }
+textarea { min-height:150px; resize:vertical; line-height:1.5 }
+.cnt { text-align:right; font-size:12px; color:#9a9891; margin-top:4px }
+.warn { background:#f3efe4; border-radius:10px; padding:10px 12px; font-size:12.5px; color:#6b5a2e; line-height:1.5 }
+.btn { display:block; margin-top:14px; width:100%; font:inherit; font-size:16px; font-weight:600; padding:14px;
+  border:0; border-radius:12px; background:#171613; color:#fff; text-align:center; text-decoration:none }
+.btn:disabled { opacity:.35 }
+.btn.ghost { background:transparent; color:#171613; border:1px solid #d9d7d0; font-weight:500; font-size:14px; padding:11px }
+.row { display:flex; gap:10px } .row .btn { flex:1 }
+.ok { color:#2f7a4a; font-size:13px; margin-top:10px; min-height:18px }
+.hist { margin-top:10px; border-top:1px solid #ecebe6 }
+.item { padding:12px 0; border-bottom:1px solid #ecebe6 }
+.item .t { font-size:14px; line-height:1.45; white-space:pre-wrap; word-break:break-word }
+.item .m { font-size:12px; color:#9a9891; margin-top:4px }
+.tag { display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; background:#ecebe6; color:#55534d; margin-right:6px }
+.tag.hot { background:#f6dcd5; color:#a3361f }
+.empty { font-size:13px; color:#9a9891; padding:12px 0 }
+.back { font-size:14px; color:#7d7b75; text-decoration:none }
+</style></head><body>
+<a class="back" href="./">‹ WEALTH</a>
+<div class="brand">WEALTH · CLAUDE</div>
+<h1>ฝากงานถึง Claude</h1>
+<p class="mut">พิมพ์สิ่งที่อยากแก้หรืออยากให้ระบบทำ กด "ส่งเข้าคิว" แล้วแตะ <b>Submit new issue</b> ในหน้า GitHub ที่เปิดขึ้นอีกครั้งเดียว Claude รอบถัดไปจะหยิบจากคิวนี้</p>
+
+<div class="sec">
+  <span class="lbl">เรื่องเกี่ยวกับ</span>
+  <div class="chips" id="cat">
+    <button class="chip on" data-v="แก้ข้อมูล">แก้ข้อมูล</button>
+    <button class="chip" data-v="เพิ่มฟีเจอร์">เพิ่มฟีเจอร์</button>
+    <button class="chip" data-v="แก้ปัญหา">แก้ปัญหา</button>
+    <button class="chip" data-v="รายงาน/วิเคราะห์">รายงาน/วิเคราะห์</button>
+    <button class="chip" data-v="คำถาม">คำถาม</button>
+  </div>
+</div>
+
+<div class="sec">
+  <span class="lbl">ความเร่งด่วน</span>
+  <div class="chips" id="pri">
+    <button class="chip on" data-v="ปกติ">ปกติ</button>
+    <button class="chip" data-v="ด่วน">ด่วน</button>
+  </div>
+</div>
+
+<div class="sec">
+  <label class="lbl" for="txt">รายละเอียด</label>
+  <textarea id="txt" maxlength="4000" placeholder="เช่น รายการ Shopee วันที่ 3/12 ถูกจัดเป็นค่าอาหาร ที่จริงเป็นของใช้ในบ้าน ช่วยแก้และตั้งกฎให้ด้วย"></textarea>
+  <div class="cnt"><span id="n">0</span>/4000 · ร่างถูกเก็บในเครื่องอัตโนมัติ</div>
+</div>
+
+<div class="sec warn">ห้ามพิมพ์รหัสผ่าน OTP หรือเลขบัตรเต็ม · คิวนี้เก็บใน repo ส่วนตัวของ Tul บน GitHub</div>
+
+<button class="btn" id="send" disabled>ส่งเข้าคิว</button>
+<div class="row">
+  <button class="btn ghost" id="copy" disabled>คัดลอกข้อความ</button>
+  <a class="btn ghost" id="queue" target="_blank" rel="noopener">ดูคิวทั้งหมด</a>
+</div>
+<div class="ok" id="ok"></div>
+
+<div class="sec">
+  <span class="lbl">ที่ฝากจากเครื่องนี้</span>
+  <div class="hist" id="hist"></div>
+</div>
+
+<script>
+(function(){
+  /* คิวเก็บเป็น GitHub Issue ใน repo ส่วนตัว — หน้านี้ไม่มี token/secret ใดๆ
+     ผู้ส่งต้องล็อกอิน GitHub บนมือถืออยู่แล้ว (แอป GitHub หรือ Safari) แล้วแตะ Submit เอง
+     Claude อ่านคิว: label claude-request · state=open · ทำเสร็จแล้ว comment + ปิด issue */
+  var REPO = 'tulayap/wealth-inbox';
+  var LABEL = 'claude-request';
+  var $ = function(id){ return document.getElementById(id); };
+  var LS_DRAFT = 'claudeReq.draft', LS_HIST = 'claudeReq.hist';
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+
+  function pick(groupId){
+    var g = $(groupId);
+    g.addEventListener('click', function(e){
+      var b = e.target.closest('.chip'); if (!b) return;
+      [].forEach.call(g.querySelectorAll('.chip'), function(c){ c.classList.toggle('on', c === b); });
+      saveDraft();
+    });
+    return function(){ var on = g.querySelector('.chip.on'); return on ? on.getAttribute('data-v') : ''; };
+  }
+  var cat = pick('cat'), pri = pick('pri');
+  function setChip(groupId, v){
+    [].forEach.call($(groupId).querySelectorAll('.chip'), function(c){ c.classList.toggle('on', c.getAttribute('data-v') === v); });
+  }
+
+  function load(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
+  function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+
+  function saveDraft(){ save(LS_DRAFT, {t: $('txt').value, c: cat(), p: pri()}); }
+  function refresh(){
+    var v = $('txt').value.trim();
+    $('n').textContent = $('txt').value.length;
+    $('send').disabled = $('copy').disabled = !v;
+  }
+
+  function stamp(d){
+    function p(n){ return (n < 10 ? '0' : '') + n; }
+    return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function firstLine(s){ s = s.replace(/\s+/g, ' ').trim(); return s.length > 60 ? s.slice(0, 57) + '…' : s; }
+
+  function build(){
+    var text = $('txt').value.trim(), c = cat(), p = pri(), now = new Date();
+    var title = (p === 'ด่วน' ? '[ด่วน] ' : '') + '[' + c + '] ' + firstLine(text);
+    var body = text + '\n\n---\n' +
+      '- หมวด: ' + c + '\n' +
+      '- ความเร่งด่วน: ' + p + '\n' +
+      '- ฝากเมื่อ: ' + stamp(now) + ' (เวลาเครื่อง)\n' +
+      '- ส่งจาก: หน้า "ฝากงานถึง Claude" (WEALTH PWA)\n';
+    return {title: title, body: body, text: text, c: c, p: p, at: now.toISOString()};
+  }
+
+  function issueUrl(r){
+    return 'https://github.com/' + REPO + '/issues/new?labels=' + encodeURIComponent(LABEL) +
+      '&title=' + encodeURIComponent(r.title) + '&body=' + encodeURIComponent(r.body);
+  }
+
+  function render(){
+    var h = load(LS_HIST, []), box = $('hist');
+    box.innerHTML = '';
+    if (!h.length) { box.innerHTML = '<div class="empty">ยังไม่มี</div>'; return; }
+    h.slice(0, 20).forEach(function(r){
+      var d = document.createElement('div'); d.className = 'item';
+      var t = document.createElement('div'); t.className = 't'; t.textContent = r.text;
+      var m = document.createElement('div'); m.className = 'm';
+      m.innerHTML = '<span class="tag' + (r.p === 'ด่วน' ? ' hot' : '') + '"></span>';
+      m.firstChild.textContent = r.c + (r.p === 'ด่วน' ? ' · ด่วน' : '');
+      m.appendChild(document.createTextNode(stamp(new Date(r.at))));
+      d.appendChild(t); d.appendChild(m); box.appendChild(d);
+    });
+  }
+
+  $('txt').addEventListener('input', function(){ refresh(); saveDraft(); });
+
+  $('send').onclick = function(){
+    var r = build(); if (!r.text) return;
+    var h = load(LS_HIST, []);
+    h.unshift({text: r.text, c: r.c, p: r.p, at: r.at}); save(LS_HIST, h.slice(0, 50));
+    var u = issueUrl(r), w = window.open(u, '_blank');
+    if (w) { try { w.opener = null; } catch(e){} } else location.href = u;
+    $('txt').value = ''; saveDraft(); refresh(); render();
+    $('ok').textContent = 'เปิดหน้า GitHub แล้ว — แตะ Submit new issue เพื่อเข้าคิว';
+  };
+
+  $('copy').onclick = function(){
+    var r = build();
+    var done = function(){ $('ok').textContent = 'คัดลอกแล้ว วางในแชต Claude ได้เลย'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(r.title + '\n\n' + r.body).then(done, function(){});
+  };
+
+  $('queue').href = 'https://github.com/' + REPO + '/issues?q=' + encodeURIComponent('is:issue label:' + LABEL);
+
+  var d = load(LS_DRAFT, null);
+  if (d) { $('txt').value = d.t || ''; if (d.c) setChip('cat', d.c); if (d.p) setChip('pri', d.p); }
+  refresh(); render();
+})();
+</script></body></html>
